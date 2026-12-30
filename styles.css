@@ -1,0 +1,203 @@
+/* Theme tokens */
+:root {
+  --cream: #F7F3EC;
+  --terracotta: #C96F4A;
+  --ink: #2E2A26;
+  --muted: #8A8078;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background: var(--cream);
+  color: var(--ink);
+  font-family: 'Helvetica Neue', Arial, sans-serif;
+  min-height: 100vh;
+  padding: 2.5rem 1.25rem 3rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+header {
+  text-align: center;
+  margin-bottom: 2rem;
+  max-width: 700px;
+}
+
+h1 {
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: clamp(3rem, 10vw, 5.5rem);
+  font-weight: 400;
+  letter-spacing: 0.04em;
+  color: var(--ink);
+  line-height: 1;
+}
+
+.subtitle {
+  margin-top: 0.75rem;
+  font-size: 0.95rem;
+  color: var(--muted);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.controls {
+  margin-top: 1.5rem;
+}
+
+button {
+  background: var(--terracotta);
+  color: #fff;
+  border: none;
+  padding: 0.75rem 1.5rem;
+  font-size: 0.9rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: transform 0.15s ease, opacity 0.15s ease;
+}
+
+button:hover {
+  transform: translateY(-2px);
+  opacity: 0.92;
+}
+
+button:active {
+  transform: translateY(0);
+}
+
+#phrase {
+  margin-top: 1rem;
+  min-height: 1.5rem;
+  font-family: Georgia, serif;
+  font-style: italic;
+  color: var(--terracotta);
+  font-size: 1.05rem;
+  transition: opacity 0.3s ease;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.25rem;
+  width: 100%;
+  max-width: 960px;
+}
+
+/* Responsive grid */
+@media (max-width: 720px) {
+  .grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 0.9rem;
+  }
+}
+
+@media (max-width: 460px) {
+  .grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Flip card */
+.card {
+  perspective: 1200px;
+  aspect-ratio: 4 / 5;
+  cursor: pointer;
+}
+
+.card-inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transition: transform 0.7s cubic-bezier(.22, .61, .36, 1);
+  transform-style: preserve-3d;
+}
+
+/* Flip on hover (desktop) or when toggled on tap (mobile) */
+.card:hover .card-inner,
+.card.flipped .card-inner {
+  transform: rotateY(180deg);
+}
+
+.face {
+  position: absolute;
+  inset: 0;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  border-radius: 14px;
+  overflow: hidden;
+  box-shadow: 0 8px 24px rgba(46, 42, 38, 0.12);
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+}
+
+.front {
+  background-size: cover;
+  background-position: center;
+}
+
+/* Dark gradient so the caption stays readable over any image */
+.front::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(0, 0, 0, 0.55) 0%, rgba(0, 0, 0, 0) 55%);
+}
+
+.caption {
+  position: relative;
+  z-index: 2;
+  padding: 1rem;
+  color: #fff;
+  font-family: Georgia, serif;
+  font-size: 1.05rem;
+  line-height: 1.3;
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.4);
+}
+
+.back {
+  background: var(--terracotta);
+  color: #fff;
+  transform: rotateY(180deg);
+  padding: 1.25rem;
+  justify-content: center;
+  align-items: flex-start;
+  gap: 0.75rem;
+}
+
+.back h3 {
+  font-family: Georgia, serif;
+  font-weight: 400;
+  font-size: 1.15rem;
+  line-height: 1.3;
+}
+
+.back p {
+  font-size: 0.85rem;
+  line-height: 1.5;
+  opacity: 0.95;
+}
+
+.back .step {
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  background: rgba(255, 255, 255, 0.18);
+  padding: 0.45rem 0.7rem;
+  border-radius: 8px;
+  margin-top: auto;
+}
+
+footer {
+  margin-top: 2.5rem;
+  font-size: 0.8rem;
+  color: var(--muted);
+  letter-spacing: 0.05em;
+}
