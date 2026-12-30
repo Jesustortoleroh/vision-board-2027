@@ -4,37 +4,37 @@
 
 const items = [
   {
-    img: "photos/01-team.jpeg",
+    img: "photos/01-team.jpg",
     phrase: "My first team project",
     moment: "Present my first project in a team meeting.",
     step: "First step: update my portfolio"
   },
   {
-    img: "photos/02-10k.jpeg",
+    img: "photos/02-10k.jpg",
     phrase: "Crossing the finish line",
     moment: "Cross the finish line of my first 10K.",
     step: "First step: run 3 times a week"
   },
   {
-    img: "photos/03-lisbon.jpeg",
+    img: "photos/03-lisbon.jpg",
     phrase: "Coffee in Lisbon",
     moment: "Have breakfast at a café in Lisbon.",
     step: "First step: open a 'travel' savings account"
   },
   {
-    img: "photos/04-course.jpeg",
+    img: "photos/04-course.jpg",
     phrase: "Course completed",
     moment: "Finish a UX design course.",
     step: "First step: enroll this week"
   },
   {
-    img: "photos/05-dinner.jpeg",
+    img: "photos/05-dinner.jpg",
     phrase: "Dinner at home",
     moment: "Dinner at my new apartment with friends.",
     step: "First step: pick a date and make the list"
   },
   {
-    img: "photos/06-savings.jpeg",
+    img: "photos/06-savings.jpg",
     phrase: "Three-month cushion",
     moment: "Have 3 months of expenses saved.",
     step: "First step: automate a monthly transfer"
