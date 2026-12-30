@@ -43,3 +43,61 @@ vision-board-2027/
     ├── 04-course.jpg   # Course completed
     ├── 05-dinner.jpg   # Dinner at home
     └── 06-savings.jpg  # Three-month cushion
+```
+
+---
+
+## How to Run Locally
+
+1. Clone this repository:
+   ```bash
+   git clone https://github.com/jesustortoleroh/vision-board-2027.git
+   ```
+2. Open `index.html` in any modern browser — no server or build step required.
+3. Or use VS Code with the **Live Server** extension: right-click `index.html` → *Open with Live Server*.
+
+---
+
+## Design & Creative Process
+
+The board was built with ChatGPT as a creative partner, following the contest's guidance:
+
+1. **Themes & Scenes:** Six life areas were chosen (career, health, travel, learning, friendship, money), each translated into a concrete, visualizable moment and a specific January first step.
+2. **Visual Direction:** A warm, editorial magazine style — cream background, terracotta accents, serif display type (Fraunces), and clean sans-serif body text (Inter).
+3. **Imagery:** Custom editorial photographs were generated with Gemini using detailed, text-free prompts to ensure visual consistency with the palette and mood.
+4. **Iteration:** The interface was refined one detail at a time: flip physics, contrast overlays, progress bar, focus mode, and accessibility states.
+
+---
+
+## Accessibility
+
+- Cards are focusable (`tabindex="0"`) and toggle on `Enter` or `Space`.
+- Each card has an `aria-label` describing its action.
+- Morning Mode phrases use `aria-live="polite"`.
+- Visible focus rings (`:focus-visible`) on buttons and cards.
+- Color contrast chosen for readability on both light and image backgrounds.
+- Honors `prefers-reduced-motion`.
+
+---
+
+## Customization
+
+- **Text & Goals:** Edit the `items` array in `script.js` (`phrase`, `moment`, `step`).
+- **Images:** Replace files in `photos/` keeping the same filenames, or update the `img` paths.
+- **Palette:** Change the CSS custom properties in `:root` inside `styles.css`.
+- **Morning Phrases:** Edit the `phrases` array in `script.js`.
+
+---
+
+## Submission Details
+
+- **Challenge:** Handshake AI Skills Studio × OpenAI 2027 Vision Board Challenge
+- **Live URL:** https://jesustortoleroh.github.io/vision-board-2027/
+- **Format:** Interactive single-page website
+- **Cover Image:** 4:5 portrait capture (1080 × 1350) taken in Focus Mode
+
+---
+
+## License
+
+Personal contest project. All custom images were generated for this project. Typography is provided by Google Fonts under the Open Font License.
