@@ -4,22 +4,36 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>2027 — Vision Board</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,500;1,9..144,300&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
 
-  <header>
-    <h1>2027</h1>
+  <header class="site-header">
+    <p class="eyebrow">Vision Board</p>
+    <h1 class="title">2027</h1>
     <p class="subtitle">The year I'm already living</p>
-    <div class="controls">
-      <button id="btnMorning" type="button">Morning Mode</button>
-      <p id="phrase" aria-live="polite"></p>
+
+    <div class="header-actions">
+      <button id="btnMorning" class="btn btn-primary" type="button">Morning Mode</button>
+      <button id="btnFocus" class="btn btn-ghost" type="button">Focus Mode</button>
+    </div>
+
+    <p id="phrase" class="phrase" aria-live="polite"></p>
+
+    <div class="progress-wrap" aria-label="Progress">
+      <div class="progress-bar"><span id="progressFill"></span></div>
+      <p id="progressText" class="progress-text">0 of 6 first steps started</p>
     </div>
   </header>
 
   <main class="grid" id="grid"></main>
 
-  <footer>Hover over or tap each image to see the moment and the first step.</footer>
+  <footer class="site-footer">
+    <p>Hover or tap a card to reveal the moment. Press <kbd>Enter</kbd> on a card to mark the first step as started.</p>
+  </footer>
 
   <script src="script.js"></script>
 </body>
